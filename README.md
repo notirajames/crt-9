@@ -8,7 +8,7 @@ No keys. No scales. No rules. Pure chaos.
 
 It runs in the browser, so it works on macOS, Windows and Linux with nothing to install.
 
-**Live demo:** [notirajames.github.io/crt-9](https://notirajames.github.io/crt-9/)
+**Live demo:** [crt9.ggwptech.com](https://crt9.ggwptech.com/)
 
 ---
 
@@ -102,6 +102,16 @@ Then open `http://localhost:8000` in Chrome.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select the `main` branch and the `/ (root)` folder, then save.
 5. Your site will be live at `https://notirajames.github.io/crt-9/` within a minute or two.
+
+### Custom domain (crt9.ggwptech.com)
+
+The `CNAME` file in the repo root tells GitHub Pages to serve CRT-9 at `crt9.ggwptech.com`. To make it work:
+
+1. Where `ggwptech.com`'s DNS is managed, add a record: type **CNAME**, name **crt9**, value **notirajames.github.io**.
+2. In **Settings → Pages**, check that **Custom domain** shows `crt9.ggwptech.com` and wait for the DNS check to pass.
+3. Tick **Enforce HTTPS** once it's available (it can take up to an hour or so). Web MIDI only works over https.
+
+The rest of `ggwptech.com` is not affected. If you move CRT-9 to another domain, edit or delete `CNAME`.
 
 ---
 
