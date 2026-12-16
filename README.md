@@ -136,17 +136,44 @@ The browser sends MIDI to ports your system can see. To reach a DAW on the same 
 | `N` | Next clip |
 | `R` | Random clip |
 | `L` | Loop record |
+| `P` | Loop play / stop |
 | `G` | Glitch on/off |
+| `D` | Drift on/off |
+| `M` | Mute triggers (video keeps playing) |
+| `O` | Open the output (projector) window |
 | `1`–`9` | Recall preset |
-| `←` `→` | Nudge CHAOS |
+| `←` `→` (or `↑` `↓`) | Nudge CHAOS (hold `Shift` for big steps) |
 | `?` | Show all shortcuts |
+
+Shortcuts also work while the output window has focus. In the output window, double-click or press `F` for fullscreen.
+
+---
+
+## Controls at a glance
+
+- **Lanes:** one strip per trigger source (motion, cut, flash, brightness, hue, edges, audio level, audio hit, and one per zone). Click a lane name to open it. Each lane has threshold, probability, min gap, note range, notes per event, velocity (random / follow the feature / mix), duration (up to 30 s; the **DRONE** button sets 8–30 s), channel (fixed or random per note), output routing (**ALL** or pick outputs) and **SENDS** (notes, CC only, or both, with CC number, min/max and smoothing).
+- **CHAOS:** drag up/down, scroll, or use the arrow keys. Double-click resets. The thin outer ring shows the value actually in use when Drift is moving it.
+- **Density:** max notes per second (all lanes together), max polyphony per output, and whether a full output drops new notes or steals the oldest.
+- **Tape loop:** **REC** grabs the last N seconds of notes and loops them on top of the live triggers. If nothing has played yet, it records the next N seconds instead. **AUTO-REC** arms it whenever a preset loads.
+- **Glitch:** chance per second of speed jumps, skip-backs, freezes and random seeks. **FX IN OUTPUT** adds tape-tear effects to the projector window when a glitch hits.
+- **Drift:** speed, depth (how far settings wander from where you set them) and CHAOS min/max bounds.
+- **Seed:** type any word for repeatable chaos. Leave it blank for true randomness.
+- **Clock sync:** off by default. When on, triggers wait for the next 1/16, 1/8 or 1/4 of incoming MIDI clock.
+- **AUDIO FX:** turns on soundtrack analysis for the audio lanes. **MUTE A/V** silences the soundtrack without stopping the analysis.
+- **MIDI Learn:** press **MIDI LEARN**, click any knob, slider, toggle, menu or button, then move a knob or hit a pad. Mappings are listed under **MIDI LEARN MAPPINGS**, can be cleared one by one, and are saved with presets.
+
+## PANIC
+
+**PANIC** (or `Esc`) sends a note-off for every note CRT-9 is tracking, then All Notes Off (CC 123), All Sound Off (CC 120) and sustain off (CC 64) on all 16 channels of every output in use. It also stops the tape loop. It runs by itself when MIDI ports are plugged in or unplugged, when you switch an output off, and when you close or reload the page.
+
+Every note's note-off is scheduled with the note itself, so notes end on time even if the browser stutters.
 
 ---
 
 ## Starter presets
 
 - **Static Choir:** sparse triggers, long drones
-- **Tape Snap:** hits on scene cuts, plus the 4-second loop
+- **Tape Snap:** hits on scene cuts and flashes, plus the 4-second loop (auto-records when loaded)
 - **Full Meltdown:** everything on, CHAOS high
 
 ---
@@ -158,6 +185,17 @@ The browser sends MIDI to ports your system can see. To reach a DAW on the same 
 - Export your presets to a USB stick before the gig.
 - Test the projector window on the venue screen during soundcheck.
 - Learn where PANIC is. You will need it.
+- Keep the CRT-9 control window visible (not minimized). Browsers slow down timers in hidden tabs.
+
+---
+
+## Known limits
+
+- Browser only. It needs Chrome or Edge on desktop for MIDI.
+- Long 4K files make the browser work hard. Use 1080p or lower.
+- Which video formats play depends on the browser (MP4/H.264 and WebM are safest).
+- Playlists aren't saved between sessions. Browsers don't allow a page to reopen local files by itself, so re-add your clips after a restart. Settings and presets are saved.
+- MIDI timing is good, not sample-accurate. Triggers happen at the video's frame rate (25–60 per second).
 
 ---
 
@@ -172,7 +210,11 @@ js/chaos.js       trigger and randomization engine
 js/midi.js        MIDI out/in, scheduling, panic
 js/presets.js     save/load/export/import
 js/output.js      projector window
+js/audio.js       shared audio context and the built-in monitor synth
+js/testpattern.js generated test pattern video source
 ```
+
+Tip: open the browser console and type `crt9` to inspect the live settings, engine and MIDI state.
 
 Plain HTML, CSS and JavaScript. No framework and no build step, so it's easy to open up and hack on.
 

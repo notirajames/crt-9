@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRT-9 · video-driven chaos MIDI</title>
+  <meta name="description" content="CRT-9: a video-driven random MIDI trigger for live sound art.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='28' height='20' rx='4' fill='%23050806' stroke='%2339ff7a' stroke-width='2'/%3E%3Cpath d='M7 18l4-6 4 8 4-10 4 8' fill='none' stroke='%2339ff7a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top bar: logo, MIDI status and the big always-visible buttons -->
+  <header class="topbar">
+    <div class="logo">CRT-9<span class="tagline">the screen plays the synths</span></div>
+    <div id="midi-status" class="status">MIDI: starting…</div>
+    <div class="stats" id="stats">0 n/s · 0 on</div>
+    <div class="top-actions">
+      <button id="btn-mute" class="btn learnable" data-path="action:mute" title="Stop sending triggers (M)">MUTE TRIG</button>
+      <button id="btn-learn" class="btn" title="Click a control, then move a knob on your controller">MIDI LEARN</button>
+      <button id="btn-theme" class="btn" title="Phosphor green / amber">AMBER</button>
+      <button id="btn-help" class="btn" title="Keyboard shortcuts (?)">?</button>
+      <button id="btn-panic" class="btn panic learnable" data-path="action:panic" title="All notes off (Esc)">PANIC</button>
+    </div>
+  </header>
+
+  <!-- Messages (unsupported browser, MIDI permission, etc.) -->
+  <div id="banner" class="banner hidden" role="alert"></div>
+  <script>
+    // Opened by double-clicking index.html? Browsers block the app's modules
+    // (and Web MIDI) on file:// pages, so explain instead of showing nothing.
+    if (location.protocol === 'file:') {
+      var b = document.getElementById('banner');
+      b.className = 'banner warn';
+      b.textContent = 'CRT-9 must be served over https or localhost. In this folder run: python3 -m http.server 8000 and open http://localhost:8000 in Chrome or Edge (or use the GitHub Pages link).';
+    }
+  </script>
+  <div id="learn-bar" class="learn-bar hidden">MIDI LEARN: click a control, then move a knob or hit a pad on your controller. <span id="learn-target"></span> <button class="btn small" id="btn-learn-done">DONE</button></div>
+
+  <main class="layout">
+    <!-- Video, meters, playlist, event log -->
+    <section class="col col-video">
+      <div class="panel">
+        <div class="video-wrap" id="video-wrap">
+          <video id="video" playsinline></video>
+          <canvas id="overlay"></canvas>
+          <div id="video-msg" class="video-msg">DROP VIDEO FILES HERE<br><small>or press LOAD · TEST PATTERN is ready</small></div>
+        </div>
+        <div class="transport" id="transport"></div>
+      </div>
+
+      <div class="panel">
+        <h2>FEATURES</h2>
+        <div id="meters" class="meters"></div>
+      </div>
+
+      <div class="panel">
+        <h2>PLAYLIST <span class="spacer"></span><span id="pl-mode-slot"></span></h2>
+        <ol id="playlist" class="playlist"></ol>
+        <input type="file" id="file-input" accept="video/*" multiple hidden>
+      </div>
+
+      <div class="panel" id="log-panel">
+        <h2>MIDI LOG <span class="spacer"></span><span id="log-controls"></span></h2>
+        <div id="log" class="log"></div>
+      </div>
+    </section>
+
+    <!-- Global controls (built by main.js) -->
+    <section class="col col-global" id="global"></section>
+
+    <!-- Lane strips (built by main.js) -->
+    <section class="col col-lanes">
+      <div class="panel">
+        <h2>LANES <span class="hint">click a lane name to expand it</span><span class="spacer"></span><span id="lane-tools"></span></h2>
+        <div id="lanes" class="lanes"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Keyboard shortcut cheat sheet -->
+  <div id="help" class="modal hidden" role="dialog" aria-label="Keyboard shortcuts">
+    <div class="modal-box">
+      <h2>SHORTCUTS <span class="spacer"></span><button class="btn small" id="btn-help-close">CLOSE</button></h2>
+      <table class="keys">
+        <tr><td>Space</td><td>Play / pause</td></tr>
+        <tr><td>Esc</td><td><b>PANIC</b>: all notes off, loop stops</td></tr>
+        <tr><td>N</td><td>Next clip</td></tr>
+        <tr><td>R</td><td>Random clip</td></tr>
+        <tr><td>L</td><td>Loop record (grab the last N seconds)</td></tr>
+        <tr><td>P</td><td>Loop play / stop</td></tr>
+        <tr><td>G</td><td>Glitch on / off</td></tr>
+        <tr><td>D</td><td>Drift on / off</td></tr>
+        <tr><td>M</td><td>Mute triggers</td></tr>
+        <tr><td>O</td><td>Open output (projector) window</td></tr>
+        <tr><td>1 – 9</td><td>Recall preset 1–9</td></tr>
+        <tr><td>← → ↑ ↓</td><td>Nudge CHAOS (hold Shift for big steps)</td></tr>
+        <tr><td>?</td><td>This sheet</td></tr>
+      </table>
+      <p class="dim">In the output window: double-click or F for fullscreen. Other keys are passed to this window.</p>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
