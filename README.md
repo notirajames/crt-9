@@ -8,7 +8,7 @@ No keys. No scales. No rules. Pure chaos.
 
 It runs in the browser, so it works on macOS, Windows and Linux with nothing to install.
 
-**Live demo:** `https://<your-username>.github.io/crt-9/`
+**Live demo:** [notirajames.github.io/crt-9](https://notirajames.github.io/crt-9/)
 
 ---
 
@@ -86,7 +86,7 @@ No gear handy? Turn on the built-in **monitor synth** to hear the triggers, and 
 ## Running locally
 
 ```bash
-git clone https://github.com/<your-username>/crt-9.git
+git clone https://github.com/notirajames/crt-9.git
 cd crt-9
 python3 -m http.server 8000
 ```
@@ -101,7 +101,7 @@ Then open `http://localhost:8000` in Chrome.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select the `main` branch and the `/ (root)` folder, then save.
-5. Your site will be live at `https://<your-username>.github.io/crt-9/` within a minute or two.
+5. Your site will be live at `https://notirajames.github.io/crt-9/` within a minute or two.
 
 ---
 
